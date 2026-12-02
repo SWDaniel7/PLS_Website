@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { TRIAL_APPLY_URL_HOME } from "@/lib/trial-apply-url";
 
 const menuItems = [
   {
@@ -34,7 +35,7 @@ const menuItems = [
   },
   {
     label: "판독 신청",
-    href: "https://smore.im/form/O9ojDtkDhP",
+    href: TRIAL_APPLY_URL_HOME,
     submenus: [],
   },
 ];
@@ -119,7 +120,7 @@ export default function Header() {
           aria-hidden={!isStatusBarVisible}
         >
           <a
-            href="https://smore.im/form/O9ojDtkDhP"
+            href={TRIAL_APPLY_URL_HOME}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={isStatusBarVisible ? 0 : -1}

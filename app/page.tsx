@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ArrowDown,
 } from "lucide-react";
+import { TRIAL_APPLY_URL_HOME } from "@/lib/trial-apply-url";
 
 const questions = ["진도는 나가는데, 왜 틀릴까?", "추론(Inference) 문제는 왜 막힐까?", "말은 잘하는데, 왜 쓰기는 안 될까?"];
 
@@ -618,8 +619,8 @@ export default function HomePage() {
 
           <div className="mx-auto grid max-w-3xl gap-4 text-left sm:grid-cols-2">
             {[
-              { who: "영유 재원생", line: "아이를 평가하지 않습니다. 수업을 직접 경험해 보는 시간입니다.", btn: "영유 재원생 체험수업 신청", href: "https://smore.im/form/zEkmY69tY7" },
-              { who: "초등부", line: "아이의 리딩과 라이팅을 1:1로 읽고, 리포트로 돌려드립니다.", btn: "초등부 판독 신청", href: "https://smore.im/form/O9ojDtkDhP" },
+              { who: "영유 재원생", line: "아이를 평가하지 않습니다. 수업을 직접 경험해 보는 시간입니다.", btn: "영유 재원생 체험수업 신청", href: TRIAL_APPLY_URL_HOME },
+              { who: "초등부", line: "아이의 리딩과 라이팅을 1:1로 읽고, 리포트로 돌려드립니다.", btn: "초등부 판독 신청", href: TRIAL_APPLY_URL_HOME },
             ].map((c) => (
               <div key={c.btn} className="flex flex-col rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10">
                 <div className="mb-2 flex items-center gap-2">
