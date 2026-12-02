@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { TRIAL_APPLY_URL_HOME } from "@/lib/trial-apply-url";
 
 export default function FinalCTASection() {
   return (
@@ -64,7 +65,7 @@ export default function FinalCTASection() {
         </p>
 
         <Link
-          href="https://smore.im/form/O9ojDtkDhP"
+          href={TRIAL_APPLY_URL_HOME}
           target="_blank"
           rel="noreferrer"
           className="cta-button reveal-body"

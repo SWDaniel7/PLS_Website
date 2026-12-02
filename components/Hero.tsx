@@ -2,6 +2,7 @@
 
 import { ArrowRight, ArrowUp, MessageCircle } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { TRIAL_APPLY_URL_HOME } from "@/lib/trial-apply-url";
 
 export default function Hero() {
   const [isFloating, setIsFloating] = useState(false);
@@ -76,7 +77,7 @@ export default function Hero() {
               </p>
               <a
                 ref={buttonRef}
-                href="https://smore.im/form/O9ojDtkDhP"
+                href={TRIAL_APPLY_URL_HOME}
                 target="_blank"
                 rel="noreferrer"
                 className="reveal-body group inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 bg-[var(--accent-gold)] text-[var(--primary-navy-dark)] rounded-full font-semibold text-xs sm:text-sm shadow-[0_4px_12px_rgba(11,28,57,0.18)] transition-all duration-300 hover:bg-[#c9a673] hover:shadow-[0_10px_24px_rgba(212,180,131,0.45)] hover:tracking-[0.02em] active:bg-[#b8985a] active:translate-y-[1px] active:scale-[0.98] active:shadow-[0_3px_10px_rgba(11,28,57,0.22)]"
@@ -111,7 +112,7 @@ export default function Hero() {
 
       {/* Primary CTA — mid-right floating */}
       <a
-        href="https://smore.im/form/O9ojDtkDhP"
+        href={TRIAL_APPLY_URL_HOME}
         target="_blank"
         rel="noreferrer"
         className={`group fixed right-4 md:right-6 z-50 inline-flex items-center gap-2 md:gap-2.5 rounded-full bg-[var(--accent-gold)] text-[var(--primary-navy-dark)] font-semibold px-5 py-3 text-sm md:px-7 md:py-4 md:text-[15px] shadow-[0_14px_36px_rgba(11,28,57,0.32)] ring-2 ring-[var(--primary-navy)]/25 transition-[opacity,transform,background-color,box-shadow,letter-spacing] duration-300 md:hover:bg-[#c9a673] md:hover:shadow-[0_18px_44px_rgba(212,180,131,0.55)] md:hover:tracking-[0.02em] md:hover:-translate-y-0.5 active:bg-[#c9a673] active:translate-y-[1px] active:scale-[0.98] active:shadow-[0_8px_20px_rgba(11,28,57,0.22)] ${

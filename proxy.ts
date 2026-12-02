@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { TRIAL_APPLY_URL_RENEWAL } from '@/lib/trial-apply-url'
 
 // 10/1 학원법 시행 대응 임시 리뉴얼 안내 페이지 (원장 결정 2026-10-01).
 // 모든 페이지 요청에 이 HTML 을 503 으로 직접 응답한다. 해제 = 이 파일을 추가한 커밋 revert.
@@ -24,8 +25,8 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <body>
 <p class="main">PLS영재교육 홈페이지는 더 나은 안내를 위해 리뉴얼 중입니다.</p>
 <div class="btns">
-<a class="btn" href="https://smore.im/form/O9ojDtkDhP" target="_blank" rel="noopener">초등부 판독 신청</a>
-<a class="btn" href="https://smore.im/form/zEkmY69tY7" target="_blank" rel="noopener">미취학 체험수업 신청</a>
+<a class="btn" href="${TRIAL_APPLY_URL_RENEWAL}" target="_blank" rel="noopener">초등부 판독 신청</a>
+<a class="btn" href="${TRIAL_APPLY_URL_RENEWAL}" target="_blank" rel="noopener">미취학 체험수업 신청</a>
 </div>
 <p class="sub"><a href="http://pf.kakao.com/_xdIwEn" target="_blank" rel="noopener">수업 문의 · 카카오톡 채널 「PLS영재교육」</a></p>
 <p class="reg">서울특별시 강남구 논현로10길 16 영재센터빌딩 4층<br>서울특별시강남서초교육지원청 등록 제 15022호 피엘에스(PLS)영재교육학원</p>
