@@ -14,7 +14,7 @@ const DESC = `${K1_SIGN} ${"설립이념과 두 과정을 소개합니다."}`;
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
-  keywords: ["PLS영재교육", "피엘에스영재교육", "영어 논서술형 문해력", "서술형 리딩", "서술형 영어", "대치동 영어"],
+  keywords: ["PLS영재교육", "피엘에스영재교육", "영어 논서술형 문해력", "통합 정규 수업", "영어 문해력", "대치동 영어"],
   openGraph: { title: TITLE, description: DESC },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   alternates: {
@@ -133,7 +133,7 @@ export default function IntroPage() {
                 <p className="mb-8">
                   {K13} {K12}
                 </p>
-                <p className="mb-8">{"그래서 PLS영재교육의 수업은 한 줄기로 이어집니다. 픽션과 논픽션을 함께 읽으며 글에서 근거를 찾고, 그 근거로 적혀 있지 않은 것을 추론하고, 토론과 브레인스토밍으로 말로 먼저 꺼내고, 라이팅으로 자기 문장을 씁니다."}</p>
+                <p className="mb-8">{"그래서 PLS영재교육의 수업은 네 기둥이 한 줄기로 이어집니다. 픽션 원서로 인물의 생각과 마음을 추론하며 영어로 토론하고, 논픽션에서 근거를 찾아 처음 읽는 글을 정확하게 읽고, 브레인스토밍으로 생각을 꺼내 엮고, 글 종류에 맞게 자기 문장으로 씁니다."}</p>
                 <p className="mb-0">{K11_LONG}</p>
               </div>
             </div>
@@ -154,9 +154,9 @@ export default function IntroPage() {
               <Watermark />
               <div className="relative z-[1]">
                 <p className="mb-8 text-[20px] leading-[1.7] font-semibold tracking-[-0.01em] text-[var(--primary-navy)] md:text-[20px]">
-                  {'미취학 과정은 픽션과 논픽션에서 근거를 찾아 "왜?"에 영어로 답하고, 자기 문장으로 쓰는 바탕을 닦습니다. 이 바탕이 초등 어학원과 서술형 영어로 이어집니다.'}
+                  {'미취학 과정은 픽션 원서로 토론하고 논픽션에서 근거를 찾아 "왜?"에 영어로 답하며, 자기 문장으로 쓰는 바탕을 닦습니다. 이 바탕이 초등 어학원과 학교 서술형으로 이어집니다.'}
                 </p>
-                <p className="mb-8">{"초등 과정은 서술형 리딩에서 서술형 영어까지 갑니다. 글에서 근거를 찾아 답하고, 문단으로 생각을 엮어 씁니다."}</p>
+                <p className="mb-8">{"초등 과정은 근거로 읽고, 원서로 말하고, 초2부터는 설명문과 독서 논술까지 글 종류를 넓혀 씁니다. 초등 어학원과 학교 서술형이 묻는 같은 힘입니다."}</p>
                 <p className="mb-8">
                   {K3[0]} {K14}
                 </p>

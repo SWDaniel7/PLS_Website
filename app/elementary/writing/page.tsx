@@ -136,7 +136,7 @@ export default function ElementaryWritingPage() {
 
       {/* W8 · 끝 CTA */}
       <FinalCTASection
-        title={["서술형 영어는", "아이가 쓴 글에서 시작합니다."]}
+        title={["논서술형 라이팅은", "아이가 쓴 글에서 시작합니다."]}
         body={"판독에서도 아이의 글은 이 기준으로 읽고, 수업을 시작할 자리를 함께 정합니다."}
         cta={CTA.elementary}
         link={{ label: "초등 과정 보기", href: "/elementary" }}
