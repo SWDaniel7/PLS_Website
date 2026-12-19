@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const BRANCHES = [
-  { head: "영유 재원 · 미취학", line: '원서를 읽고 "왜?"에 영어로 답하며, 초등 어학원으로 이어지는 바탕을 닦습니다.', more: "미취학 수업 보기", href: "/preschool" },
+  { head: "영유 재원 · 미취학", line: '픽션과 논픽션을 읽고 글 속 근거로 "왜?"에 영어로 답하며, 초등 어학원으로 이어지는 바탕을 닦습니다.', more: "미취학 수업 보기", href: "/preschool" },
   { head: "초등", line: "상위 어학원 입학과 학교 서술형, 둘 다 쓰는 답을 묻습니다. 서술형 리딩에서 서술형 영어까지 갑니다.", more: "초등 수업 보기", href: "/elementary" },
 ];
 
@@ -111,10 +111,10 @@ export default function HomePage() {
 
       {/* H6 · 바닥 신청 띠(갈래 관문 둘) */}
       <FinalCTASection id="apply" title={["아이마다", "첫걸음이 다릅니다."]} body={"신청은 아이에게 맞는 쪽에서 시작합니다."}>
-        <div className="mx-auto grid max-w-3xl gap-4 text-left sm:grid-cols-2">
+        <div className="mx-auto grid max-w-3xl items-stretch gap-4 text-left sm:grid-cols-2">
           {[
             { head: "영유 재원 · 미취학", line: K6, cta: CTA.preschool },
-            { head: "초등", line: K7, cta: CTA.elementary, more: { label: "초등 과정의 진학 사실 보기", href: "/elementary#results" } },
+            { head: "초등", line: K7, cta: CTA.elementary },
           ].map((c) => (
             <div key={c.cta.label} className="flex flex-col rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10">
               <div className="mb-2 flex items-center gap-2">
@@ -133,14 +133,14 @@ export default function HomePage() {
                 {c.cta.label}
                 <ArrowRight className="h-4 w-4" aria-hidden strokeWidth={2.25} />
               </a>
-              {c.more && (
-                <Link href={c.more.href} className="mt-4 text-[13px] text-white/75 underline underline-offset-4">
-                  {c.more.label}
-                </Link>
-              )}
             </div>
           ))}
         </div>
+        <p className="mt-6 mb-0">
+          <Link href="/elementary#results" className="text-[13px] text-white/75 underline underline-offset-4">
+            {"초등 과정의 진학 사실 보기"}
+          </Link>
+        </p>
         <p className="mt-8 mb-0" style={{ fontSize: "clamp(13px, 1.8vw, 15px)", color: "rgba(255, 255, 255, 0.6)" }}>
           {"수업 문의"} ·{" "}
           <a href={KAKAO_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4" style={{ color: "rgba(255,255,255,0.9)" }}>

@@ -1,4 +1,4 @@
-// 강사 맛보기 꼴(키커 · h2 · 부제 · 사진 줄: 사진 · 이름 · 직함 · «학력» + 대표 학력) — 자료는 lib/faculty.ts(K5) 한 곳(홈페이지 리뉴얼 R1).
+// 강사 맛보기 꼴(키커 · h2 · 부제 · 사진 줄: 사진 · 이름 · 직함 · «학력» + 대표 학력 줄마다 한 줄) — 자료는 lib/faculty.ts(K5) 한 곳(홈페이지 리뉴얼 R1).
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EDUCATION_LABEL, repEducation, type Faculty } from "@/lib/faculty";
@@ -25,9 +25,11 @@ function RepEducation({ p }: { p: Faculty }) {
         <span aria-hidden className="mr-2 inline-block h-px w-5" style={{ background: "var(--accent-gold)" }} />
         {EDUCATION_LABEL}
       </p>
-      <p className="mb-0 text-[13.5px] leading-[1.55] text-[var(--text-charcoal)]" style={{ wordBreak: "keep-all" }}>
-        {repEducation(p)}
-      </p>
+      {repEducation(p).map((line, i) => (
+        <p key={line} className={`${i > 0 ? "mt-1 " : ""}mb-0 text-[13.5px] leading-[1.55] text-[var(--text-charcoal)]`} style={{ wordBreak: "keep-all" }}>
+          {line}
+        </p>
+      ))}
     </>
   );
 }

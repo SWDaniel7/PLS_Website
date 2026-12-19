@@ -16,7 +16,7 @@ import { CTA } from "@/lib/trial-apply-url";
 import { REGISTRATION, TAGLINE } from "@/lib/site-info";
 
 const TITLE = "미취학 영어 문해력 | PLS영재교육";
-const DESC = '원서를 읽고 "왜?"에 영어로 답하며 자기 문장으로 쓰는 바탕을 닦는 PLS영재교육 미취학 수업입니다. 1:1 트라이얼 수업에서 학부모님과 학습 로드맵을 세웁니다.';
+const DESC = '픽션과 논픽션을 읽고 글 속 근거로 "왜?"에 영어로 답하며 자기 문장으로 쓰는 바탕을 닦는 PLS영재교육 미취학 수업입니다. 1:1 트라이얼 수업에서 학부모님과 학습 로드맵을 세웁니다.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -55,21 +55,21 @@ export default function PreschoolPage() {
       {/* P3 · 기본 문해력 */}
       <CoreProblemDarkSection
         kicker={"Basic Literacy"}
-        title={["그 힘은 원서 속 이유를 묻는 질문에", "영어로 답하며 자랍니다."]}
-        body={["이야기에는 적혀 있지 않은 마음과 이유가 있습니다.", "아이는 그 이유를 영어로 말하고, 자기 문장으로 옮깁니다."]}
+        title={["그 힘은 픽션과 논픽션에서 근거를 찾고,", "적혀 있지 않은 것을 추론하며 자랍니다."]}
+        body={["이야기에는 적혀 있지 않은 마음과 이유가, 정보를 다루는 글에는 답을 받치는 근거가 있습니다.", "아이는 글에서 근거를 짚어 적혀 있지 않은 것을 추론하고, 그 생각을 영어로 말한 뒤 자기 문장으로 옮깁니다."]}
         cardsLabel={"읽고, 말하고, 쓰는 한 줄기"}
         concepts={K2_PRESCHOOL.map((c, i) => ({ ...c, icon: [BookOpen, HelpCircle, MessagesSquare, PenTool][i] }))}
-        quote={{ head: '"Why?"에 답하는 아이', body: ["이유를 말해 본 아이가, 그 이유를 문장으로 씁니다."] }}
+        quote={{ head: '"Why?"에 근거로 답하는 아이', body: ["근거를 짚어 말해 본 아이가, 그 생각을 문장으로 씁니다."] }}
       />
 
       {/* P4 · 한 수업 */}
       <PLSApproachSection
         kicker={"One Class"}
         title={["한 수업은", "읽고, 말하고, 쓰는 데까지 갑니다."]}
-        body={"원서 한 편이 아이의 문장 한 편이 되기까지, 네 걸음을 한 수업 안에서 지납니다."}
+        body={"읽은 글 한 편이 아이의 문장 한 편이 되기까지, 네 걸음을 한 수업 안에서 지납니다."}
         cards={[
-          { label: `${"Step 01"} · ${"Read"}`, number: num("Step 01"), icon: BookOpen, title: "함께 읽습니다", body: "픽션 원서를 함께 읽고, 이야기 속 장면을 붙잡습니다.", chips: ["픽션 원서", "장면"] },
-          { label: `${"Step 02"} · ${"Discuss"}`, number: num("Step 02"), icon: MessagesSquare, title: "이유를 말합니다", body: "인물이 왜 그랬는지 묻고, 아이는 영어로 답합니다.", chips: ["Why", "토론"] },
+          { label: `${"Step 01"} · ${"Read"}`, number: num("Step 01"), icon: BookOpen, title: "읽고, 근거를 찾습니다", body: "픽션과 논픽션을 함께 읽고, 답의 근거가 글 어디에 있는지 짚습니다.", chips: ["Fiction", "Non-fiction", "근거"] },
+          { label: `${"Step 02"} · ${"Discuss"}`, number: num("Step 02"), icon: MessagesSquare, title: "추론해 말합니다", body: "적혀 있지 않은 것을 묻고, 아이는 짚은 근거로 영어로 답합니다.", chips: ["Why", "추론", "토론"] },
           { label: `${K10_STEP03.step} · ${K10_STEP03.tag}`, number: num(K10_STEP03.step), icon: HelpCircle, title: K10_STEP03.title, body: K10_STEP03.body, chips: K10_STEP03.chips },
           { label: `${K10_STEP04.step} · ${K10_STEP04.tag}`, number: num(K10_STEP04.step), icon: PenTool, title: K10_STEP04.title, body: K10_STEP04.body, chips: K10_CHIPS_PRESCHOOL },
         ]}
@@ -82,7 +82,7 @@ export default function PreschoolPage() {
         lead={"수업 안에서 쓴 글,"}
         title={["아이가 쓴 문장은", "손대지 않은 그대로 남습니다."]}
         cardsLabel={"수업에서 쓰는 글"}
-        cards={[{ num: "01", title: "자기 말", body: "읽은 이야기를 자기 말로 다시 꺼냅니다." }, { num: "02", title: "이유", body: "문장에 왜 그런지를 붙입니다." }, { num: "03", title: "끝까지", body: "한 편의 글을 끝까지 씁니다." }]}
+        cards={[{ num: "01", title: "자기 말", body: "읽은 글을 자기 말로 다시 꺼냅니다." }, { num: "02", title: "근거", body: "문장에 왜 그런지, 글 속 근거를 붙입니다." }, { num: "03", title: "끝까지", body: "한 편의 글을 끝까지 씁니다." }]}
         aside={{ node: <NavyBox lines={K3} strong="first" /> }}
       />
 
@@ -98,7 +98,7 @@ export default function PreschoolPage() {
       {/* P7 · 가르치는 사람(이름 · 직함 · 대표 학력만) */}
       <FacultySection
         kicker="Faculty"
-        title={["수업은 원서와 라이팅을 가르쳐 온 강사가,", "로드맵은 원장이 직접 맡습니다."]}
+        title={["수업은 리딩과 라이팅을 가르쳐 온 강사가,", "로드맵은 원장이 직접 맡습니다."]}
         lead={FACULTY[0]}
         people={FACULTY.slice(1)}
         link={{ label: "가르치는 사람 모두 보기", href: "/about/faculty" }}

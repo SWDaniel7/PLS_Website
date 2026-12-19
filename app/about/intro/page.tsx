@@ -133,7 +133,7 @@ export default function IntroPage() {
                 <p className="mb-8">
                   {K13} {K12}
                 </p>
-                <p className="mb-8">{"그래서 PLS영재교육의 수업은 한 줄기로 이어집니다. 픽션 원서로 생각을 넓히고, 논픽션에서 근거를 찾고, 토론과 브레인스토밍으로 말로 먼저 꺼내고, 라이팅으로 자기 문장을 씁니다."}</p>
+                <p className="mb-8">{"그래서 PLS영재교육의 수업은 한 줄기로 이어집니다. 픽션과 논픽션을 함께 읽으며 글에서 근거를 찾고, 그 근거로 적혀 있지 않은 것을 추론하고, 토론과 브레인스토밍으로 말로 먼저 꺼내고, 라이팅으로 자기 문장을 씁니다."}</p>
                 <p className="mb-0">{K11_LONG}</p>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function IntroPage() {
               <Watermark />
               <div className="relative z-[1]">
                 <p className="mb-8 text-[20px] leading-[1.7] font-semibold tracking-[-0.01em] text-[var(--primary-navy)] md:text-[20px]">
-                  {"미취학 과정은 원서 속 이유를 묻는 질문에 영어로 답하고, 자기 문장으로 쓰는 바탕을 닦습니다. 이 바탕이 초등 어학원과 서술형 영어로 이어집니다."}
+                  {'미취학 과정은 픽션과 논픽션에서 근거를 찾아 "왜?"에 영어로 답하고, 자기 문장으로 쓰는 바탕을 닦습니다. 이 바탕이 초등 어학원과 서술형 영어로 이어집니다.'}
                 </p>
                 <p className="mb-8">{"초등 과정은 서술형 리딩에서 서술형 영어까지 갑니다. 글에서 근거를 찾아 답하고, 문단으로 생각을 엮어 씁니다."}</p>
                 <p className="mb-8">
