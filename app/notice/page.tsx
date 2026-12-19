@@ -4,56 +4,36 @@ import Header from "@/components/Header";
 import { absoluteUrl } from "@/lib/site-url";
 import Footer from "@/components/Footer";
 import { getNoticesFromNotion } from "@/lib/notion";
+import { notFound } from "next/navigation";
+import { NOTICE_ENABLED } from "@/lib/site-nav";
 
 export const dynamic = "force-dynamic";
+
+// 공지사항 메타(원고 §5-4). 쪽은 lib/site-nav.ts 의 켜짐 값이 꺼져 있으면 열리지 않는다(404 · noindex).
+const TITLE = "공지사항";
+const DESCRIPTION = "PLS영재교육의 공지사항과 학부모 안내를 확인하세요.";
+
 export const metadata: Metadata = {
-  title: "재원생 사례 · 공지사항",
-  description:
-    "PLS영재교육(PLS프렙) 재원생 합격 사례와 공지사항을 확인하세요. 에디센합격·피아이(PI)합격, 초등레테·게이트입시·대치프렙·서초게이트 합격 소식, 원서수업·레벨테스트 관련 최신 안내를 제공합니다.",
-  keywords: [
-    "PLS영재교육",
-    "피엘에스영재교육",
-    "재원생 사례",
-    "공지사항",
-    "PLS프렙",
-    "레벨테스트",
-    "초등어학원",
-    "에디센",
-    "에디센합격",
-    "피아이",
-    "피아이합격",
-    "초등레테",
-    "게이트입시",
-    "서초게이트",
-    "대치게이트",
-    "에세이라이팅",
-    "원서수업",
-  ],
-  openGraph: {
-    title: "재원생 사례 · 공지사항 | PLS영재교육",
-    description:
-      "PLS영재교육(PLS프렙) 재원생 합격 사례와 공지사항을 확인하세요. 에디센합격·피아이(PI)합격, 초등레테·게이트입시·대치프렙·서초게이트 합격 소식, 원서수업·레벨테스트 관련 최신 안내를 제공합니다.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "재원생 사례 · 공지사항 | PLS영재교육",
-    description:
-      "PLS영재교육(PLS프렙) 재원생 합격 사례와 공지사항을 확인하세요. 에디센합격·피아이(PI)합격, 초등레테·게이트입시·대치프렙·서초게이트 합격 소식, 원서수업·레벨테스트 관련 최신 안내를 제공합니다.",
-  },
+  title: TITLE,
+  description: DESCRIPTION,
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  openGraph: { title: `${TITLE} | PLS영재교육`, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: `${TITLE} | PLS영재교육`, description: DESCRIPTION },
   alternates: {
     canonical: "/notice",
   },
 };
 
 export default async function NoticePage() {
+  if (!NOTICE_ENABLED) notFound();
+
   const noticeSchema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: "재원생 사례 · 공지사항 | PLS영재교육",
-        description:
-          "PLS영재교육 공지사항과 재원생 관련 소식을 확인하세요. 레테·원서수업·학부모 안내 등 최신 정보를 제공합니다.",
+        name: `${TITLE} | PLS영재교육`,
+        description: DESCRIPTION,
         url: absoluteUrl("/notice"),
         inLanguage: "ko-KR",
       },

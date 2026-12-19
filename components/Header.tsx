@@ -5,58 +5,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { TRIAL_APPLY_URL_HOME } from "@/lib/trial-apply-url";
+import { NAV_ITEMS, ctaKeyFor, PROGRAM_TABS } from "@/lib/site-nav";
+import { CTA } from "@/lib/trial-apply-url";
 
-const menuItems = [
-  {
-    label: "About PLS",
-    href: "#about",
-    submenus: [
-      { label: "기관소개", href: "/about/intro" },
-      { label: "강사소개", href: "/about/faculty" },
-      { label: "공지사항", href: "/notice" },
-      { label: "위치&주차", href: "/about/location" },
-    ],
-  },
-  {
-    label: "재원생 성과",
-    href: "/#case",
-    submenus: [],
-  },
-  {
-    label: "RIIE Framework",
-    href: "/#riie",
-    submenus: [],
-  },
-  {
-    label: "입시정보/칼럼",
-    href: "https://blog.naver.com/PostList.naver?blogId=ym_career&from=postList&categoryNo=16",
-    submenus: [],
-  },
-  {
-    label: "판독 신청",
-    href: TRIAL_APPLY_URL_HOME,
-    submenus: [],
-  },
-];
-
-/** 접수 안내는 당월 기준으로 노출한다. */
-function getCurrentMonth(): number {
-  return new Date().getMonth() + 1; // 1–12
-}
+const menuItems = NAV_ITEMS;
 
 export default function Header() {
   const MOBILE_MENU_TOP_ADJUST_PX = 4;
   const headerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const isSubPage = pathname !== "/";
+  // 교육과정 탭 줄이 붙는 쪽은 머리를 처음부터 흰 바탕으로 둔다(탭 줄이 머리 바로 아래 붙음).
+  const isSolid = PROGRAM_TABS.some((t) => pathname.startsWith(t.match));
+  const ctaKey = ctaKeyFor(pathname);
+  const cta = ctaKey ? CTA[ctaKey] : null;
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
   const [mobileMenuTop, setMobileMenuTop] = useState(88);
-  const currentMonth = getCurrentMonth();
-  const isStatusBarVisible = isScrolled || isMobileMenuOpen;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -110,49 +77,13 @@ export default function Header() {
   return (
     <>
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50">
-        {/* Top status bar — admissions urgency (visible only when scrolled) */}
-        <div
-          className={`overflow-hidden transition-[max-height,opacity,transform] duration-500 ease-out ${
-            isStatusBarVisible
-              ? "max-h-[96px] opacity-100 translate-y-0"
-              : "max-h-0 opacity-0 -translate-y-2 pointer-events-none"
-          }`}
-          aria-hidden={!isStatusBarVisible}
-        >
-          <a
-            href={TRIAL_APPLY_URL_HOME}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={isStatusBarVisible ? 0 : -1}
-            suppressHydrationWarning
-            aria-label="「초등 레테 좌표 판독」 접수 신청하기"
-            className="group relative block w-full cursor-pointer overflow-hidden bg-[var(--accent-slate)] text-white [touch-action:manipulation] transition-[filter,box-shadow,transform] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-gradient-to-b before:from-white/[0.22] before:via-white/[0.06] before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:z-[1] after:h-full after:w-[55%] after:max-w-[min(420px,55vw)] after:-translate-x-[130%] after:skew-x-[-18deg] after:bg-gradient-to-r after:from-transparent after:via-white/50 after:to-transparent after:opacity-0 after:shadow-[0_0_40px_rgba(255,255,255,0.35)] after:transition-[transform,opacity] after:duration-700 after:ease-out hover:after:translate-x-[240%] hover:after:opacity-100 hover:brightness-[1.14] hover:saturate-110 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(212,180,131,0.35),0_0_0_1px_rgba(212,180,131,0.45),0_18px_44px_-10px_rgba(11,28,57,0.62),0_0_48px_-12px_rgba(212,180,131,0.28)] hover:[transform:translateZ(0)] active:brightness-[0.88] active:shadow-[inset_0_4px_20px_rgba(0,0,0,0.35)] active:before:opacity-35 active:after:opacity-0 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--accent-slate)]"
-          >
-            <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-0.5 px-4 py-2 md:gap-1 md:py-2.5">
-              <div className="flex items-center justify-center gap-2">
-                <span className="status-dot" aria-hidden />
-                <span className="text-[11.5px] font-semibold tracking-[-0.005em] text-[var(--accent-gold)] md:text-[12.5px]">
-                  {currentMonth}월 「초등 레테 좌표 판독」
-                </span>
-              </div>
-              <p
-                className="mb-0 text-center text-[11px] leading-tight tracking-[-0.005em] text-white/95 md:text-[12px]"
-                style={{ wordBreak: "keep-all" }}
-              >
-                접수 중{" "}
-                <span className="inline-block font-semibold text-[var(--accent-gold)]">
-                  Click
-                </span>
-              </p>
-            </div>
-          </a>
-        </div>
-
         <div
           className={`transition-all duration-300 ${
-            isScrolled || isMobileMenuOpen
-              ? "bg-white/95 backdrop-blur-md shadow-sm py-1.5 md:py-2"
-              : "bg-transparent py-2 md:py-2"
+            isSolid
+              ? "bg-white/95 backdrop-blur-md shadow-sm py-2"
+              : isScrolled || isMobileMenuOpen
+                ? "bg-white/95 backdrop-blur-md shadow-sm py-1.5 md:py-2"
+                : "bg-transparent py-2 md:py-2"
           }`}
         >
           <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 flex items-center justify-between">
@@ -256,13 +187,26 @@ export default function Header() {
                 )}
               </div>
             ))}
+            {cta && (
+              <a
+                href={cta.href}
+                {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] ${
+                  isSubPage || isScrolled || isMobileMenuOpen
+                    ? "border-[var(--primary-navy)]/25 text-[var(--primary-navy)]"
+                    : "border-white/45 bg-white/10 text-white backdrop-blur-sm"
+                }`}
+              >
+                {cta.label}
+              </a>
+            )}
           </nav>
 
           {/* Mobile Menu Button - refined circular with morphing 2-line */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`md:hidden relative h-11 w-11 rounded-full ring-1 transition-all duration-300 hover:ring-[#D4B483] active:scale-95 ${
-              isScrolled || isMobileMenuOpen
+              isSolid || isScrolled || isMobileMenuOpen
                 ? "bg-white/85 backdrop-blur-sm ring-[#E1E4E9] text-[#2F3E5F]"
                 : "bg-white/10 backdrop-blur-md ring-white/35 text-white shadow-[0_4px_14px_rgba(11,28,57,0.18)]"
             }`}
@@ -378,6 +322,16 @@ export default function Header() {
                 )}
               </div>
             ))}
+            {cta && (
+              <a
+                href={cta.href}
+                {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block border-t border-[#E8E6E1]/50 px-6 py-3.5 text-sm font-semibold text-[var(--primary-navy)] transition-all duration-300 hover:bg-[#FAF8F4] active:bg-[#F5F3EF] active:text-[#D4B483]"
+              >
+                {cta.label}
+              </a>
+            )}
           </nav>
         </div>
       </div>
