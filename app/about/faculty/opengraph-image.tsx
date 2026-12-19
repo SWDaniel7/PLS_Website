@@ -1,4 +1,4 @@
-// 강사소개 페이지 OG 이미지 (1200×630).
+// 강사소개 쪽 OG 이미지 (1200×630 · 원고 v6 · 홈페이지 리뉴얼 R1).
 import { OG_SIZE, makeOgResponse } from '@/lib/og-image'
 
 export const runtime = 'nodejs'
@@ -7,5 +7,5 @@ export const contentType = 'image/png'
 export const alt = 'PLS영재교육 강사소개'
 
 export default function Image() {
-  return makeOgResponse('강사소개', '초등레테·게이트입시 전문 강사진')
+  return makeOgResponse('강사소개', '가르치는 사람')
 }

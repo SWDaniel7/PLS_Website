@@ -3,14 +3,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import {
+  ADDRESS,
+  EMAIL,
+  EMAIL_LABEL,
+  KAKAO_URL,
+  PHONE,
+  PHONE_LABEL,
+  PHONE_TEL,
+  REGISTRATION_FULL,
+  copyrightLine,
+} from "@/lib/site-info";
 
+// 링크 줄(원고 §1-5 · 블로그·인스타는 원장 확인 #14 답 전까지 뺌).
 const linkItems = [
-  { label: "공식카카오채널", href: "http://pf.kakao.com/_xdIwEn" },
-  {
-    label: "블로그",
-    href: "https://blog.naver.com/PostList.naver?blogId=ym_career&from=postList&categoryNo=16",
-  },
-  { label: "인스타그램", href: "https://www.instagram.com/pls_eng_prep/" },
+  { label: "공식카카오채널", href: KAKAO_URL },
   { label: "오시는 길", href: "/about/location" },
 ];
 
@@ -96,14 +103,14 @@ export default function Footer() {
               }`}
             >
               <span>
-                상담문의{" "}
+                {PHONE_LABEL}{" "}
                 <a
-                  href="tel:0234630010"
+                  href={PHONE_TEL}
                   className={`font-medium transition-colors duration-300 hover:text-[var(--accent-gold)] ${
                     isSubPage ? "text-white" : "text-[var(--text-charcoal)]"
                   }`}
                 >
-                  02-3463-0010
+                  {PHONE}
                 </a>
               </span>
               <span
@@ -114,14 +121,14 @@ export default function Footer() {
                 ·
               </span>
               <span>
-                이메일{" "}
+                {EMAIL_LABEL}{" "}
                 <a
-                  href="mailto:support@plsprep.com"
+                  href={`mailto:${EMAIL}`}
                   className={`font-medium transition-colors duration-300 hover:text-[var(--accent-gold)] ${
                     isSubPage ? "text-white" : "text-[var(--text-charcoal)]"
                   }`}
                 >
-                  support@plsprep.com
+                  {EMAIL}
                 </a>
               </span>
             </p>
@@ -131,14 +138,8 @@ export default function Footer() {
                 isSubPage ? "text-white/55" : "text-[var(--text-steel)]"
               }`}
             >
-              <span className="block md:hidden">서울특별시강남서초교육지원청</span>
-              <span className="block md:hidden">
-                등록 제 15022호 피엘에스(PLS)영재교육학원
-              </span>
-              <span className="hidden md:block">
-                서울특별시강남서초교육지원청 등록 제 15022호
-                피엘에스(PLS)영재교육학원
-              </span>
+              <span className="block">{ADDRESS}</span>
+              <span className="block">{REGISTRATION_FULL}</span>
             </p>
 
             <p
@@ -146,16 +147,7 @@ export default function Footer() {
                 isSubPage ? "text-white/55" : "text-[var(--text-steel)]"
               }`}
             >
-              <span className="block md:hidden">
-                &copy; 2026 PLS영재교육. All rights reserved.
-              </span>
-              <span className="block md:hidden">
-                Education for Gifted and Talented Children
-              </span>
-              <span className="hidden md:block">
-                Education for Gifted and Talented Children &copy; 2026
-                PLS영재교육. All rights reserved.
-              </span>
+              {copyrightLine()}
             </p>
           </div>
         </div>

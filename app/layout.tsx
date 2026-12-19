@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import FloatingConsultCTA from '@/components/FloatingConsultCTA'
 import ScrollToTopButton from '@/components/ScrollToTopButton'
 import { getIndexingSiteUrl } from '@/lib/site-url'
+import { K1_SIGN } from '@/lib/copy'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -11,8 +12,7 @@ export const metadata: Metadata = {
     default: 'PLS영재교육',
     template: '%s | PLS영재교육',
   },
-  description:
-    'PLS영재교육은 읽은 것을 근거로 토론하고 자기 문장으로 답하는 대치동의 영어 논서술형 문해력 학원입니다.',
+  description: K1_SIGN,
   keywords: ['PLS영재교육', '피엘에스영재교육'],
   robots: {
     index: true,
@@ -29,8 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'PLS영재교육',
-    description:
-      'PLS영재교육은 읽은 것을 근거로 토론하고 자기 문장으로 답하는 대치동의 영어 논서술형 문해력 학원입니다.',
+    description: K1_SIGN,
     type: 'website',
     locale: 'ko_KR',
     siteName: 'PLS영재교육',
@@ -38,8 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'PLS영재교육',
-    description:
-      'PLS영재교육은 읽은 것을 근거로 토론하고 자기 문장으로 답하는 대치동의 영어 논서술형 문해력 학원입니다.',
+    description: K1_SIGN,
   },
 }
 
@@ -54,8 +52,7 @@ export default function RootLayout({
     '@type': ['Organization', 'LocalBusiness', 'EducationalOrganization'],
     name: 'PLS영재교육',
     alternateName: ['피엘에스영재교육', 'PLS프렙', '피엘에스프렙', 'PLS', '피엘에스'],
-    description:
-      'PLS영재교육은 읽은 것을 근거로 토론하고 자기 문장으로 답하는 대치동의 영어 논서술형 문해력 학원입니다.',
+    description: K1_SIGN,
     url: site,
     logo: `${site}/images/pls-logo.png`,
     image: `${site}/opengraph-image`,
