@@ -51,6 +51,7 @@ export default function ParentAnxietySection({
   kicker,
   lead,
   title,
+  body,
   cardsLabel,
   cards,
   box,
@@ -63,6 +64,8 @@ export default function ParentAnxietySection({
   kicker?: string;
   lead?: string;
   title: [string, string];
+  /** 제목 아래 본문 줄(카드 앞). */
+  body?: string[];
   cardsLabel?: string;
   cards?: NumberCard[];
   box?: ReactNode;
@@ -92,6 +95,16 @@ export default function ParentAnxietySection({
               <br />
               <span className="highlight highlight-light">{title[1]}</span>
             </h2>
+
+            {body && body.length > 0 && (
+              <div className="mb-8 space-y-2 md:mb-10">
+                {body.map((l) => (
+                  <p key={l} className="mb-0 text-base leading-relaxed text-[var(--text-slate)] md:text-lg" style={{ wordBreak: "keep-all" }}>
+                    {l}
+                  </p>
+                ))}
+              </div>
+            )}
 
             {cardsLabel && (
               <p className="mb-6 flex items-center text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--text-steel)] md:mb-7">
