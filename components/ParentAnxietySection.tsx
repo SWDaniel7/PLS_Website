@@ -47,7 +47,6 @@ export function NavyBox({
 }
 
 export default function ParentAnxietySection({
-  id,
   kicker,
   lead,
   title,
@@ -57,10 +56,8 @@ export default function ParentAnxietySection({
   box,
   closing,
   aside,
-  after,
   bg = "canvas",
 }: {
-  id?: string;
   kicker?: string;
   lead?: string;
   title: [string, string];
@@ -72,13 +69,11 @@ export default function ParentAnxietySection({
   closing?: string;
   /** 오른쪽 칸: 사진 주소 또는 글 상자. 없으면 왼쪽 칸이 폭 전체. */
   aside?: { image: string } | { node: ReactNode };
-  after?: ReactNode;
   bg?: "canvas" | "soft";
 }) {
   const cols = cards && cards.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
   return (
     <section
-      id={id}
       className="py-16 md:py-24 lg:py-[100px]"
       style={{ backgroundColor: bg === "soft" ? "var(--bg-surface-soft)" : "var(--bg-canvas)" }}
     >
@@ -149,7 +144,6 @@ export default function ParentAnxietySection({
                 {closing}
               </p>
             )}
-            {after}
           </div>
 
           {aside && (

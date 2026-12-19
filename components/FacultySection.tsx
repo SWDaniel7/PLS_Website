@@ -76,7 +76,7 @@ export default function FacultySection({
           </div>
         )}
 
-        <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
+        <div className={`grid gap-x-6 gap-y-9 sm:grid-cols-2 ${people.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-5"}`}>
           {people.map((p) => (
             <div key={p.name} className="flex flex-col items-center text-center">
               <FacultyPhoto p={p} cls="mb-4 h-24 w-24 rounded-full md:h-28 md:w-28" />

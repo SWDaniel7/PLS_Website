@@ -33,7 +33,6 @@ export function WhiteBox({ lines }: { lines: string[] }) {
 }
 
 export default function PLSApproachSection({
-  id,
   kicker,
   title,
   body,
@@ -41,7 +40,6 @@ export default function PLSApproachSection({
   below,
   bg = "soft",
 }: {
-  id?: string;
   kicker: string;
   title: [string, string];
   body?: string;
@@ -52,7 +50,6 @@ export default function PLSApproachSection({
   const cols = cards.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2";
   return (
     <section
-      id={id}
       className="py-16 md:py-24 lg:py-[100px]"
       style={{ backgroundColor: bg === "soft" ? "var(--bg-surface-soft)" : "var(--bg-canvas)" }}
     >

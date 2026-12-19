@@ -17,7 +17,6 @@ function RowLabel({ text, dark }: { text: string; dark: boolean }) {
 }
 
 export default function CoreProblemDarkSection({
-  id,
   kicker,
   title,
   body,
@@ -30,7 +29,6 @@ export default function CoreProblemDarkSection({
   after,
   tone = "dark",
 }: {
-  id?: string;
   kicker: string;
   title: [string, string];
   body?: string[];
@@ -50,7 +48,6 @@ export default function CoreProblemDarkSection({
 
   return (
     <section
-      id={id}
       className="py-16 md:py-24 lg:py-[100px]"
       style={dark ? { backgroundColor: "var(--primary-navy)", color: "#FFFFFF" } : { backgroundColor: "var(--bg-surface-soft)" }}
     >
