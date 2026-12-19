@@ -7,5 +7,5 @@ export const contentType = 'image/png'
 export const alt = 'PLS영재교육 초등 과정'
 
 export default function Image() {
-  return makeOgResponse('초등 과정', '서술형 리딩에서 서술형 영어까지')
+  return makeOgResponse('초등 과정', '통합형 영어 논서술형 문해력 수업')
 }

@@ -29,8 +29,8 @@ import {
 } from "@/lib/copy";
 import { CTA } from "@/lib/trial-apply-url";
 
-const TITLE = "초등 과정 · 서술형 리딩에서 서술형 영어까지 | PLS영재교육";
-const DESC = `${"상위 어학원 입학과 학교 서술형은 쓰는 답을 묻습니다. PLS영재교육 초등 과정은 픽션과 논픽션을 근거로 읽고, 토론과 브레인스토밍을 거쳐 자기 문장으로 씁니다."} ${K7}`;
+const TITLE = "초등 과정 · 통합형 영어 논서술형 문해력 수업 | PLS영재교육";
+const DESC = `${"상위 어학원 입학과 학교 서술형은 쓰는 답을 묻습니다. PLS영재교육 초등 과정은 논픽션에서 근거를 찾고, 원서로 토론하고, 브레인스토밍으로 생각을 엮어 글 종류에 맞게 씁니다."} ${K7}`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -51,8 +51,8 @@ export default function ElementaryPage() {
 
       {/* E1 · 히어로 */}
       <Hero image="/images/hero-background.png" band={"Elementary · 초등 과정"} title={["시험은 사라지지 않았습니다.", "쓰는 답으로 자리를 옮겼습니다."]}>
-        <HeroText lines={["초등 어학원 레벨테스트도, 학교 서술형도 고르는 답에서 쓰는 답으로 오고 있습니다. 고교 내신은 등급제가 바뀌고 서술형이 늘고 있습니다.", "레벨테스트의 필기와 인터뷰도, 학교 서술형도 같은 힘을 묻습니다.", K1_LINK_B, K1_SIGN, "PLS영재교육의 초등 과정은 서술형 리딩에서 서술형 영어까지 갑니다."]} />
-        <HeroChips items={["서술형 리딩", "서술형 영어", "인터뷰", "학교 서술형"]} />
+        <HeroText lines={["초등 어학원 레벨테스트도, 학교 서술형도 고르는 답에서 쓰는 답으로 오고 있습니다. 고교 내신은 등급제가 바뀌고 서술형이 늘고 있습니다.", "레벨테스트의 필기와 인터뷰도, 학교 서술형도 같은 힘을 묻습니다.", K1_LINK_B, K1_SIGN, "PLS영재교육의 초등 과정은 근거로 읽고, 원서로 말하고, 글 종류에 맞게 쓰는 데까지 갑니다."]} />
+        <HeroChips items={["필기 리딩", "인터뷰", "라이팅", "학교 서술형"]} />
         <HeroButton label={CTA.elementary.label} href={CTA.elementary.href} />
         <HeroNote text={"초등 과정의 수업은 아이의 리딩과 라이팅을 1:1로 읽는 판독에서 시작합니다."} />
       </Hero>
@@ -78,7 +78,7 @@ export default function ElementaryPage() {
           { label: "필기", caption: "Written" },
           { label: "인터뷰", caption: "Interview" },
         ]}
-        quote={{ head: "처음 받는 질문 앞에서", body: ["외워 둔 문장은 처음 받은 질문에 답하지 못합니다. 읽은 것을 자기 말로 꺼내 본 아이가 답합니다."] }}
+        quote={{ head: "처음 받는 질문 앞에서", body: ["외워 둔 문장은 처음 받은 질문에 답하지 못합니다. 원서 토론에서 인물의 생각과 마음을 근거로 말해 본 아이가 답합니다."] }}
       />
 
       {/* E4 · 변별 */}
@@ -96,7 +96,7 @@ export default function ElementaryPage() {
         title={["그래서 정규반은", "읽을 때마다 답의 근거를 글에서 짚습니다."]}
         concepts={K2_COMMON.slice(0, 2).map((c, i) => ({ ...c, icon: [BookOpen, Newspaper][i] }))}
         quote={{ head: "수업에서 가장 자주 듣는 질문", body: ['"Where does it say that?"', "어디에 그렇게 쓰여 있어?"] }}
-        after={"픽션과 논픽션에서 읽은 것은 토론과 라이팅으로 이어집니다."}
+        after={"논픽션에서 짚은 근거와 원서 토론에서 꺼낸 생각은 라이팅으로 이어집니다."}
       />
 
       {/* E6 · 한 회차 수업 */}
@@ -105,8 +105,8 @@ export default function ElementaryPage() {
         title={["짚은 근거는 토론에서 말이 되고,", "라이팅에서 자기 문장이 됩니다."]}
         body={"읽은 글 한 편이 자기 문장의 글 한 편이 되기까지, 한 수업 안에서 이어집니다."}
         cards={[
-          { label: `${"Step 01"} · ${"Read"}`, number: num("Step 01"), icon: Search, title: "읽고, 근거를 찾습니다", body: "픽션과 논픽션을 읽고, 답의 근거가 글 어디에 있는지 짚은 뒤 적혀 있지 않은 것을 추론합니다.", chips: ["Fiction", "Non-fiction", "근거", "추론"] },
-          { label: `${"Step 02"} · ${"Discuss"}`, number: num("Step 02"), icon: MessagesSquare, title: "말로 먼저 꺼냅니다", body: "읽은 것을 두고 자기 생각과 이유를 영어로 말합니다.", chips: ["토론", "Retell"] },
+          { label: `${"Step 01"} · ${"Read"}`, number: num("Step 01"), icon: Search, title: "읽고, 근거를 찾습니다", body: "처음 읽는 논픽션을 정확하게 읽고, 답의 근거를 짚어 적혀 있지 않은 것을 추론합니다.", chips: ["Non-fiction", "근거", "추론"] },
+          { label: `${"Step 02"} · ${"Discuss"}`, number: num("Step 02"), icon: MessagesSquare, title: "원서로 토론합니다", body: "픽션 원서 속 인물의 생각과 마음을 근거로 짚어 영어로 말합니다. 이 말하기가 인터뷰로 이어집니다.", chips: ["Fiction", "토론", "Speaking"] },
           { label: `${K10_STEP03.step} · ${K10_STEP03.tag}`, number: num(K10_STEP03.step), icon: BookOpen, title: K10_STEP03.title, body: K10_STEP03.body, chips: K10_STEP03.chips },
           { label: `${K10_STEP04.step} · ${K10_STEP04.tag}`, number: num(K10_STEP04.step), icon: PenTool, title: K10_STEP04.title, body: K10_STEP04.body, chips: K10_CHIPS_ELEMENTARY },
         ]}

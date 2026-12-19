@@ -8,14 +8,14 @@ export const K1_LINK_B = "읽은 것을 근거로, 말로도 글로도 자기 �
 
 export type ConceptCard = { axis: string; label: string; caption: string; desc: string };
 /** K2 한 줄기 카드 — 공통 판(넷) · 미취학 판(넷째 카드는 공통 판 넷째 줄을 함께 부름) */
-export const K2_COMMON: ConceptCard[] = [{ axis: "읽기", label: "픽션", caption: "Fiction", desc: "인물의 마음과 일의 이유를, 글 속 근거로 추론하며 읽습니다." }, { axis: "읽기", label: "논픽션", caption: "Non-fiction", desc: "정보를 다루는 글에서 답의 근거를 찾습니다." }, { axis: "말하기", label: "토론 · 브레인스토밍", caption: "Discussion", desc: "읽은 것을 두고 생각과 이유를 말로 먼저 꺼냅니다." }, { axis: "쓰기", label: "라이팅", caption: "Writing", desc: "말로 꺼낸 생각을 자기 문장으로 씁니다." }];
-export const K2_PRESCHOOL: ConceptCard[] = [...[{ axis: "읽기", label: "픽션과 논픽션", caption: "Reading", desc: "이야기와 정보를 다루는 글을 함께 읽고, 답의 근거를 글에서 짚습니다." }, { axis: "말하기", label: "추론하는 질문", caption: "Why Questions", desc: "적혀 있지 않은 것을 묻고, 짚은 근거로 영어로 답합니다." }, { axis: "말하기", label: "브레인스토밍", caption: "Brainstorming", desc: "쓰기 전에 떠오른 생각을 말로 꺼냅니다." }], K2_COMMON[3]];
+export const K2_COMMON: ConceptCard[] = [{ axis: "읽기·말하기", label: "픽션 원서 토론", caption: "Fiction Discussion", desc: "인물의 생각과 마음을 이야기 속 근거로 추론하고, 영어로 말하며 토론합니다." }, { axis: "읽기", label: "논픽션 근거 찾기", caption: "Non-fiction", desc: "처음 읽는 글을 정확하게 읽고, 답의 근거를 글에서 짚어 추론합니다." }, { axis: "구조화", label: "브레인스토밍", caption: "Brainstorming", desc: "쓰기 전에 생각을 꺼내고, 고르고, 차례로 엮습니다." }, { axis: "쓰기", label: "글 종류별 라이팅", caption: "Writing", desc: "Creative·Opinion에서 설명문과 독서 논술까지, 글 종류에 맞게 자기 문장으로 씁니다." }];
+export const K2_PRESCHOOL: ConceptCard[] = [...[{ axis: "읽기·말하기", label: "픽션 원서 토론", caption: "Fiction Discussion", desc: "그림책과 원서 속 인물의 생각과 마음을 짚어 영어로 말합니다." }, { axis: "읽기", label: "근거 찾기", caption: "Non-fiction", desc: '정보를 다루는 글에서 "왜?"의 답이 되는 근거를 짚습니다.' }, { axis: "구조화", label: "브레인스토밍", caption: "Brainstorming", desc: "쓰기 전에 생각을 말로 꺼내고 차례로 엮습니다." }], K2_COMMON[3]];
 
 /** K3 무편집 원고 글 상자 두 줄 */
 export const K3 = ["수업 안에서 아이가 스스로 잡은 흐름과 생각으로 글을 씁니다.", "그 글은 다듬지 않은, 아이의 문장 그대로 남습니다."];
 
 /** K4 커리큘럼 세 칸 + 칸 위 표시(지금 · 다음 · 그다음) */
-export const K4 = [{ stage: "미취학", name: "기본 문해력", desc: '글 속 근거로 "왜?"에 영어로 답합니다' }, { stage: "초등 저학년", name: "서술형 리딩", desc: "글에서 근거를 찾아 답합니다" }, { stage: "초등 중·고학년", name: "서술형 영어", desc: "문단으로 생각을 엮어 씁니다" }];
+export const K4 = [{ stage: "미취학", name: "기본 문해력", desc: '원서로 말하고 근거로 "왜?"에 답합니다' }, { stage: "초1 무렵", name: "근거 리딩 · 발화", desc: "근거로 읽고 자기 말로 답합니다" }, { stage: "초2부터", name: "논서술형 라이팅", desc: "글 종류를 넓혀 생각을 엮어 씁니다" }];
 export const K4_MARKS = ["지금", "다음", "그다음"];
 
 /** K6 1:1 트라이얼 수업 한 줄(미취학 관문) */
@@ -25,10 +25,10 @@ export const K7 = "아이의 리딩과 라이팅을 1:1로 읽고, 리포트와 
 
 export type StepCard = { step: string; tag: string; title: string; body: string; chips: string[] };
 /** K10 수업 STEP 03·04(두 갈래 같은 글 · STEP 04 칩만 갈래별) */
-export const K10_STEP03: StepCard = { step: "Step 03", tag: "Brainstorm", title: "말로 꺼냅니다", body: "쓰기 전에 떠오른 생각과 이유를 말로 모읍니다.", chips: ["Brainstorming"] };
-export const K10_STEP04 = { step: "Step 04", tag: "Write", title: "자기 문장으로 씁니다", body: "말로 꺼낸 생각을 자기 문장으로 옮깁니다. 그래머와 보카는 아이가 쓴 글을 다시 읽으며 함께 익힙니다." };
+export const K10_STEP03: StepCard = { step: "Step 03", tag: "Brainstorm", title: "꺼내고 엮습니다", body: "쓰기 전에 생각을 말로 꺼내고, 쓸 것을 고르고, 차례로 엮습니다.", chips: ["Brainstorming"] };
+export const K10_STEP04 = { step: "Step 04", tag: "Write", title: "글 종류에 맞게 씁니다", body: "엮은 생각을 글 종류에 맞게 자기 문장으로 옮깁니다. 그래머와 보카는 아이가 쓴 글을 다시 읽으며 함께 익힙니다." };
 export const K10_CHIPS_PRESCHOOL = ["Writing", "Grammar", "Vocabulary"];
-export const K10_CHIPS_ELEMENTARY = ["Opinion Writing", "Summary Writing", "Creative Writing"];
+export const K10_CHIPS_ELEMENTARY = ["Creative Writing", "Opinion Writing", "Informative Writing", "Literary Essay"];
 
 /** K11 교재 문장(짧은 판) · K11-긴 · K11b(초등 전용) */
 export const K11 = "PLS영재교육은 근거를 찾고 추론하는 훈련을 위해, 미국 공통 핵심 성취기준(CCSS)과 IB 초등 과정(PYP)을 바탕으로 직접 설계한 추론형 리딩 교재로 수업합니다.";

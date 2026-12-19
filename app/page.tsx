@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 };
 
 const BRANCHES = [
-  { head: "영유 재원 · 미취학", line: '픽션과 논픽션을 읽고 글 속 근거로 "왜?"에 영어로 답하며, 초등 어학원으로 이어지는 바탕을 닦습니다.', more: "미취학 수업 보기", href: "/preschool" },
-  { head: "초등", line: "상위 어학원 입학과 학교 서술형, 둘 다 쓰는 답을 묻습니다. 서술형 리딩에서 서술형 영어까지 갑니다.", more: "초등 수업 보기", href: "/elementary" },
+  { head: "영유 재원 · 미취학", line: "픽션 원서로 토론하고 논픽션에서 근거를 찾으며, 초등 어학원으로 이어지는 바탕을 닦습니다.", more: "미취학 수업 보기", href: "/preschool" },
+  { head: "초등", line: "상위 어학원 입학과 학교 서술형, 둘 다 쓰는 답을 묻습니다. 근거로 읽고, 원서로 말하고, 글 종류에 맞게 씁니다.", more: "초등 수업 보기", href: "/elementary" },
 ];
 
 const CONCEPT_ICONS = [BookOpen, Newspaper, MessagesSquare, PenTool];
@@ -77,7 +77,7 @@ export default function HomePage() {
 
       {/* H3 · 한 줄기 수업 */}
       <CoreProblemDarkSection
-        kicker={"서술형 리딩 · 서술형 영어"}
+        kicker={"통합 정규 수업"}
         title={["고르는 답이 아니라,", "쓰는 답을 준비합니다."]}
         body={[K13, "쓰는 답은 읽은 것을 근거로, 자기 문장으로 답하기를 요구합니다. PLS영재교육의 수업은 읽기에서 라이팅까지 한 줄기로 이어집니다."]}
         cardsLabel={"하나로 이어진 수업"}
@@ -93,8 +93,8 @@ export default function HomePage() {
         title={["아이가 쓴", "그대로 남깁니다."]}
         cardsLabel={"수업에서 하는 것"}
         cards={[
-          { title: "한 편을 깊이 읽습니다", body: "한 편의 글을 끝까지 따라가며 읽습니다." },
-          { title: "말로 먼저 꺼냅니다", body: "쓰기 전에 생각과 이유를 말하며 흐름을 잡습니다." },
+          { title: "픽션과 논픽션을 읽습니다", body: "원서로 인물의 생각과 마음을 짚고, 논픽션에서 답의 근거를 찾습니다." },
+          { title: "말로 꺼내 엮습니다", body: "토론과 브레인스토밍으로 생각을 꺼내고, 고르고, 차례로 엮습니다." },
           { title: "자기 문장으로 씁니다", body: "스스로 잡은 구조와 아이디어를 자기 문장으로 옮깁니다." },
         ]}
         aside={{ node: <NavyBox lines={K3} strong="first" /> }}

@@ -95,13 +95,13 @@ export default function PaymentInfoPage() {
                 className="text-[20px] font-semibold leading-[1.4] text-[var(--text-ink)] md:text-[22px]"
                 style={{ wordBreak: "keep-all" }}
               >
-                영어 원서(노블) 통합사고형 문해력 수업 — 12회 과정
+                통합형 영어 논서술형 문해력 수업 (12회 과정)
               </h3>
               <p
                 className="mt-3 text-[14px] leading-[1.7] text-[var(--text-slate)] md:text-[15px]"
                 style={{ wordBreak: "keep-all" }}
               >
-                {"유초등 대상 정규 수업입니다. 픽션과 논픽션을 함께 읽고 글에서 근거를 찾아 추론하며, 토론과 브레인스토밍을 거쳐 라이팅으로 자기 문장을 쓰는 영어 논서술형 문해력 수업입니다. 총 12회로 진행됩니다."}
+                {"유초등 대상 정규 수업입니다. 픽션 원서 토론, 논픽션 근거 찾기, 브레인스토밍, 글 종류별 라이팅이 한 수업 안에서 이어지는 통합형 영어 논서술형 문해력 수업입니다. 총 12회로 진행됩니다."}
               </p>
             </div>
 
