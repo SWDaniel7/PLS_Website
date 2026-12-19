@@ -5,37 +5,27 @@ import Header from "@/components/Header";
 import { absoluteUrl } from "@/lib/site-url";
 import Footer from "@/components/Footer";
 import NaverMapPanel from "@/components/NaverMapPanel";
+import { ADDRESS } from "@/lib/site-info";
+
+// 위치&주차(원고 v5 §5-3 · 홈페이지 리뉴얼 R1) — 주소는 lib/site-info.ts(K9).
+const TITLE = "찾아오는 길 | 위치 · 주차 안내 | PLS영재교육";
+const DESC = "PLS영재교육 찾아오는 길 안내입니다. 서울 강남구 논현로 영재센터빌딩 4층 위치와 주차 정보를 확인하세요.";
 
 export const metadata: Metadata = {
-  title: "찾아오는길 | 위치 · 주차 안내",
-  description:
-    "PLS영재교육(PLS프렙) 찾아오는길 안내입니다. 서울 강남구 논현로 영재센터빌딩 4층 위치, 대중교통 및 주차 정보를 확인하세요. 대치동영어·대치프렙 인근 초등레테·게이트입시 전문 영재교육센터입니다.",
+  title: { absolute: TITLE },
+  description: DESC,
   keywords: [
     "PLS영재교육",
     "피엘에스영재교육",
-    "PLS프렙",
     "찾아오는길",
     "위치",
     "주차",
     "강남구",
     "논현로",
     "영재센터빌딩",
-    "대치프렙",
-    "대치동영어",
-    "초등레테",
-    "게이트입시",
   ],
-  openGraph: {
-    title: "찾아오는길 | 위치 · 주차 안내 | PLS영재교육",
-    description:
-      "PLS영재교육(PLS프렙) 찾아오는길 안내입니다. 서울 강남구 논현로 영재센터빌딩 4층 위치, 대중교통 및 주차 정보를 확인하세요.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "찾아오는길 | 위치 · 주차 안내 | PLS영재교육",
-    description:
-      "PLS영재교육(PLS프렙) 찾아오는길 안내입니다. 서울 강남구 논현로 영재센터빌딩 4층 위치, 대중교통 및 주차 정보를 확인하세요.",
-  },
+  openGraph: { title: TITLE, description: DESC },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   alternates: {
     canonical: "/about/location",
   },
@@ -52,9 +42,8 @@ export default function LocationPage() {
     "@graph": [
       {
         "@type": "WebPage",
-        name: "찾아오는길 | 위치 · 주차 안내 | PLS영재교육",
-        description:
-          "PLS영재교육 찾아오는길 페이지입니다. 대치/개포 PLS영재교육 위치, 주소, 주차 정보를 확인하세요.",
+        name: TITLE,
+        description: DESC,
         url: absoluteUrl("/about/location"),
         inLanguage: "ko-KR",
       },
@@ -100,7 +89,7 @@ export default function LocationPage() {
         <div className="relative mx-auto max-w-[1200px] px-6 pb-28 text-center md:px-8 md:pb-32">
           <div className="mx-auto inline-block rounded-2xl border border-white/70 bg-white/72 px-6 py-5 backdrop-blur-[1.5px]">
             <p className="mb-3 text-[12px] font-semibold tracking-[0.22em] text-[var(--primary-navy)]/70 uppercase">
-              About PLS
+              PLS영재교육
             </p>
             <h1
               className="mx-auto max-w-4xl text-[44px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--primary-navy)] md:text-[72px]"
@@ -108,9 +97,6 @@ export default function LocationPage() {
             >
               위치 & 주차
             </h1>
-            <p className="mt-4 text-[14px] text-[var(--primary-navy)]/65 md:text-[15px]">
-              Phillips Academy of Little Scholars
-            </p>
           </div>
         </div>
       </section>
@@ -129,7 +115,7 @@ export default function LocationPage() {
                 className="text-[19px] font-semibold leading-[1.5] text-[var(--text-ink)]"
                 style={{ wordBreak: "keep-all" }}
               >
-                서울시 강남구 논현로10길 16 영재센터빌딩 4층
+                {ADDRESS}
                 <br />
                 <span className="text-[15px] font-normal text-[var(--text-slate)]">
                   (강남부동산 좌측 입구)

@@ -101,9 +101,7 @@ export default function PaymentInfoPage() {
                 className="mt-3 text-[14px] leading-[1.7] text-[var(--text-slate)] md:text-[15px]"
                 style={{ wordBreak: "keep-all" }}
               >
-                유초등 대상 정규 수업입니다. 원서·챕터북 기반의
-                에세이라이팅과 원서수업을 중심으로, 총 12회로 진행되는
-                통합사고형 문해력 커리큘럼입니다.
+                {"유초등 대상 정규 수업입니다. 픽션 원서와 논픽션을 읽고, 토론과 브레인스토밍을 거쳐 라이팅으로 자기 문장을 쓰는 영어 논서술형 문해력 수업입니다. 총 12회로 진행됩니다."}
               </p>
             </div>
 
