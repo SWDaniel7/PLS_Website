@@ -30,7 +30,7 @@ import {
 import { CTA } from "@/lib/trial-apply-url";
 
 const TITLE = "초등 과정 · 서술형 리딩에서 서술형 영어까지 | PLS영재교육";
-const DESC = `${"상위 어학원 입학과 학교 서술형은 쓰는 답을 묻습니다. PLS영재교육 초등 과정은 원서와 논픽션을 근거로 읽고, 토론과 브레인스토밍을 거쳐 자기 문장으로 씁니다."} ${K7}`;
+const DESC = `${"상위 어학원 입학과 학교 서술형은 쓰는 답을 묻습니다. PLS영재교육 초등 과정은 픽션과 논픽션을 근거로 읽고, 토론과 브레인스토밍을 거쳐 자기 문장으로 씁니다."} ${K7}`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -96,7 +96,7 @@ export default function ElementaryPage() {
         title={["그래서 정규반은", "읽을 때마다 답의 근거를 글에서 짚습니다."]}
         concepts={K2_COMMON.slice(0, 2).map((c, i) => ({ ...c, icon: [BookOpen, Newspaper][i] }))}
         quote={{ head: "수업에서 가장 자주 듣는 질문", body: ['"Where does it say that?"', "어디에 그렇게 쓰여 있어?"] }}
-        after={"원서와 논픽션에서 읽은 것은 토론과 라이팅으로 이어집니다."}
+        after={"픽션과 논픽션에서 읽은 것은 토론과 라이팅으로 이어집니다."}
       />
 
       {/* E6 · 한 회차 수업 */}
@@ -105,7 +105,7 @@ export default function ElementaryPage() {
         title={["짚은 근거는 토론에서 말이 되고,", "라이팅에서 자기 문장이 됩니다."]}
         body={"읽은 글 한 편이 자기 문장의 글 한 편이 되기까지, 한 수업 안에서 이어집니다."}
         cards={[
-          { label: `${"Step 01"} · ${"Read"}`, number: num("Step 01"), icon: Search, title: "읽고, 근거를 찾습니다", body: "원서와 논픽션을 읽고, 답의 근거가 글 어디에 있는지 짚습니다.", chips: ["원서 읽기", "논픽션 근거"] },
+          { label: `${"Step 01"} · ${"Read"}`, number: num("Step 01"), icon: Search, title: "읽고, 근거를 찾습니다", body: "픽션과 논픽션을 읽고, 답의 근거가 글 어디에 있는지 짚은 뒤 적혀 있지 않은 것을 추론합니다.", chips: ["Fiction", "Non-fiction", "근거", "추론"] },
           { label: `${"Step 02"} · ${"Discuss"}`, number: num("Step 02"), icon: MessagesSquare, title: "말로 먼저 꺼냅니다", body: "읽은 것을 두고 자기 생각과 이유를 영어로 말합니다.", chips: ["토론", "Retell"] },
           { label: `${K10_STEP03.step} · ${K10_STEP03.tag}`, number: num(K10_STEP03.step), icon: BookOpen, title: K10_STEP03.title, body: K10_STEP03.body, chips: K10_STEP03.chips },
           { label: `${K10_STEP04.step} · ${K10_STEP04.tag}`, number: num(K10_STEP04.step), icon: PenTool, title: K10_STEP04.title, body: K10_STEP04.body, chips: K10_CHIPS_ELEMENTARY },

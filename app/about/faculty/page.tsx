@@ -7,7 +7,7 @@ import { CAREER_LABEL, EDUCATION_LABEL, FACULTY, type Faculty } from "@/lib/facu
 
 // 강사소개(원고 v6 §5-2 · 홈페이지 리뉴얼 R1) — 경력 · 학력 · 소개 글 = lib/faculty.ts 한 곳.
 const TITLE = "강사소개 | PLS영재교육";
-const DESC = "PLS영재교육 강사소개입니다. 원서와 라이팅을 가르치고, 수업과 교재를 함께 만드는 사람들의 이력을 소개합니다.";
+const DESC = "PLS영재교육 강사소개입니다. 리딩과 라이팅을 가르치고, 수업과 교재를 함께 만드는 사람들의 이력을 소개합니다.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

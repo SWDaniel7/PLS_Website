@@ -1,4 +1,4 @@
-// 공통 문구 블록 한 곳(원고 v6 §6 K1~K4 · K6 · K7 · K10~K16 · 홈페이지 리뉴얼 R1). 쪽 파일은 부르기만 한다.
+// 공통 문구 블록 한 곳(원고 v7 §6 K1~K4 · K6 · K7 · K10~K16 · 홈페이지 리뉴얼 R1). 쪽 파일은 부르기만 한다.
 // 글자는 원고(sha 고정본) 그대로 — 고칠 때는 원고를 먼저 고친다.
 
 /** K1 간판 · 연결 부제 a · b */
@@ -8,14 +8,14 @@ export const K1_LINK_B = "읽은 것을 근거로, 말로도 글로도 자기 �
 
 export type ConceptCard = { axis: string; label: string; caption: string; desc: string };
 /** K2 한 줄기 카드 — 공통 판(넷) · 미취학 판(넷째 카드는 공통 판 넷째 줄을 함께 부름) */
-export const K2_COMMON: ConceptCard[] = [{ axis: "읽기", label: "픽션 원서", caption: "Fiction", desc: "인물의 마음과 그 이유를 따라 읽으며 생각을 넓힙니다." }, { axis: "읽기", label: "논픽션 근거", caption: "Non-fiction", desc: "정보를 다루는 글에서 답의 근거를 찾습니다." }, { axis: "말하기", label: "토론 · 브레인스토밍", caption: "Discussion", desc: "읽은 것을 두고 생각과 이유를 말로 먼저 꺼냅니다." }, { axis: "쓰기", label: "라이팅", caption: "Writing", desc: "말로 꺼낸 생각을 자기 문장으로 씁니다." }];
-export const K2_PRESCHOOL: ConceptCard[] = [...[{ axis: "읽기", label: "픽션 원서", caption: "Fiction Reading", desc: "이야기를 끝까지 따라가며 인물의 마음과 일의 이유를 읽습니다." }, { axis: "말하기", label: "이유를 묻는 질문", caption: "Why Questions", desc: "읽은 장면을 두고 이유를 영어로 답합니다." }, { axis: "말하기", label: "브레인스토밍", caption: "Brainstorming", desc: "쓰기 전에 떠오른 생각을 말로 꺼냅니다." }], K2_COMMON[3]];
+export const K2_COMMON: ConceptCard[] = [{ axis: "읽기", label: "픽션", caption: "Fiction", desc: "인물의 마음과 일의 이유를, 글 속 근거로 추론하며 읽습니다." }, { axis: "읽기", label: "논픽션", caption: "Non-fiction", desc: "정보를 다루는 글에서 답의 근거를 찾습니다." }, { axis: "말하기", label: "토론 · 브레인스토밍", caption: "Discussion", desc: "읽은 것을 두고 생각과 이유를 말로 먼저 꺼냅니다." }, { axis: "쓰기", label: "라이팅", caption: "Writing", desc: "말로 꺼낸 생각을 자기 문장으로 씁니다." }];
+export const K2_PRESCHOOL: ConceptCard[] = [...[{ axis: "읽기", label: "픽션과 논픽션", caption: "Reading", desc: "이야기와 정보를 다루는 글을 함께 읽고, 답의 근거를 글에서 짚습니다." }, { axis: "말하기", label: "추론하는 질문", caption: "Why Questions", desc: "적혀 있지 않은 것을 묻고, 짚은 근거로 영어로 답합니다." }, { axis: "말하기", label: "브레인스토밍", caption: "Brainstorming", desc: "쓰기 전에 떠오른 생각을 말로 꺼냅니다." }], K2_COMMON[3]];
 
 /** K3 무편집 원고 글 상자 두 줄 */
 export const K3 = ["수업 안에서 아이가 스스로 잡은 흐름과 생각으로 글을 씁니다.", "그 글은 다듬지 않은, 아이의 문장 그대로 남습니다."];
 
 /** K4 커리큘럼 세 칸 + 칸 위 표시(지금 · 다음 · 그다음) */
-export const K4 = [{ stage: "미취학", name: "기본 문해력", desc: '원서를 읽고 "왜?"에 영어로 답합니다' }, { stage: "초등 저학년", name: "서술형 리딩", desc: "글에서 근거를 찾아 답합니다" }, { stage: "초등 중·고학년", name: "서술형 영어", desc: "문단으로 생각을 엮어 씁니다" }];
+export const K4 = [{ stage: "미취학", name: "기본 문해력", desc: '글 속 근거로 "왜?"에 영어로 답합니다' }, { stage: "초등 저학년", name: "서술형 리딩", desc: "글에서 근거를 찾아 답합니다" }, { stage: "초등 중·고학년", name: "서술형 영어", desc: "문단으로 생각을 엮어 씁니다" }];
 export const K4_MARKS = ["지금", "다음", "그다음"];
 
 /** K6 1:1 트라이얼 수업 한 줄(미취학 관문) */
