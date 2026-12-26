@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { NAV_ITEMS, ctaKeyFor, PROGRAM_TABS } from "@/lib/site-nav";
+import { NAV_ITEMS, ctaKeyFor, showsFloatingCta, PROGRAM_TABS } from "@/lib/site-nav";
 import { CTA } from "@/lib/trial-apply-url";
 
 const menuItems = NAV_ITEMS;
@@ -99,6 +99,7 @@ export default function Header() {
             />
           </Link>
 
+          <div className="flex items-center gap-3 md:gap-6 lg:gap-8">
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {menuItems.map((item) => (
@@ -187,20 +188,23 @@ export default function Header() {
                 )}
               </div>
             ))}
-            {cta && (
-              <a
-                href={cta.href}
-                {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] ${
-                  isSubPage || isScrolled || isMobileMenuOpen
-                    ? "border-[var(--primary-navy)]/25 text-[var(--primary-navy)]"
-                    : "border-white/45 bg-white/10 text-white backdrop-blur-sm"
-                }`}
-              >
-                {cta.label}
-              </a>
-            )}
           </nav>
+
+          {/* 신청 단추 — 휴대폰에서는 떠 있는 단추가 없는 쪽(첫 화면)에서만 머리에 보인다 */}
+          {cta && (
+            <a
+              href={cta.href}
+              {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`${showsFloatingCta(pathname) ? "hidden md:flex" : "flex"} min-h-11 md:min-h-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] ${
+                isSubPage || isScrolled || isMobileMenuOpen
+                  ? "border-[var(--primary-navy)]/25 text-[var(--primary-navy)]"
+                  : "border-white/45 bg-white/10 text-white backdrop-blur-sm"
+              }`}
+            >
+              {cta.label}
+            </a>
+          )}
 
           {/* Mobile Menu Button - refined circular with morphing 2-line */}
           <button
@@ -225,6 +229,7 @@ export default function Header() {
               />
             </span>
           </button>
+          </div>
           </div>
         </div>
       </header>
